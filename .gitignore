@@ -55,3 +55,6 @@ node_modules/
 
 # OS
 Thumbs.db
+
+# Exception: Tesla Fleet API PUBLIC key (required at this exact path by Tesla partner protocol; contains no secret)
+!public/.well-known/appspecific/com.tesla.3p.public-key.pem
