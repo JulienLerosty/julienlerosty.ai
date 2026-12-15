@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { clsx } from "clsx";
 import { Glass } from "@/components/ui/Glass";
 import type { CaseStudy } from "@/lib/kb-loader";
@@ -8,6 +9,12 @@ import type { CaseStudy } from "@/lib/kb-loader";
 export function CaseStudyCard({ cs, featured = false }: { cs: CaseStudy; featured?: boolean }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+
+  // QA M5/B3: the modal rendered the title up to 3x — the card h3, this
+  // component's h2, and the "# Title" H1 that starts every case-study body.
+  // Strip the body's leading H1 (it duplicates cs.title) so the title is
+  // rendered once, by the h2 below, and heading order stays sane.
+  const body = cs.body.replace(/^\s*#\s+.*\r?\n+/, "");
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -18,7 +25,7 @@ export function CaseStudyCard({ cs, featured = false }: { cs: CaseStudy; feature
       document.body.style.overflow = "";
     }
     return () => { document.body.style.overflow = ""; };
-  }, [open]);
+  }, [open ]);
 
   // Close on Escape
   useEffect(() => {
@@ -28,7 +35,7 @@ export function CaseStudyCard({ cs, featured = false }: { cs: CaseStudy; feature
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [open]);
+  }, [open ]);
 
   return (
     <>
@@ -71,7 +78,9 @@ export function CaseStudyCard({ cs, featured = false }: { cs: CaseStudy; feature
 
       {open && (
         <div
-          className="fixed inset-0 z-50 bg-bg-base/80 backdrop-blur p-4 md:p-12 overflow-y-auto"
+          // QA B2 (mobile): bg-bg-base/80 let background text bleed through
+          // the modal on narrow screens. Raised to /95.
+          className="fixed inset-0 z-50 bg-bg-base/95 backdrop-blur p-4 md:p-12 overflow-y-auto"
           onClick={() => setOpen(false)}
           role="dialog"
           aria-modal="true"
@@ -94,7 +103,7 @@ export function CaseStudyCard({ cs, featured = false }: { cs: CaseStudy; feature
               <h2 className="text-2xl font-bold mb-1">{cs.title}</h2>
               <p className="text-accent-green italic mb-6">{cs.hook}</p>
               <div className="markdown-body">
-                <ReactMarkdown>{cs.body}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
               </div>
             </article>
           </Glass>

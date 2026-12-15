@@ -74,7 +74,7 @@
     {
       "rank": 11,
       "name": "Native iOS Development (Swift / SwiftUI)",
-      "evidence": "Motion Lab + Le Petit Francais shipping on iOS 17+",
+      "evidence": "Motion Lab + Le Petit Français shipping on iOS 17+",
       "domains": ["ios", "swift"],
       "icon": "smartphone"
     },
