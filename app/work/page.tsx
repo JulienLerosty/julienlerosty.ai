@@ -106,30 +106,38 @@ export default function WorkPage() {
         </p>
       </header>
 
-      <section className="max-w-5xl mx-auto">
+      {/* Design mock C: a wider pricing section, larger cards and prices, and the
+          Featured Audit card elevated (shadow + scale on wide screens), not only ringed. */}
+      <section className="max-w-6xl mx-auto">
         <div className="text-xs text-fg-muted mb-2 terminal-prompt">services &amp; pricing</div>
-        <p className="text-sm text-fg-muted mb-6">Transparent, fixed pricing — what&apos;s on the card is what you book.</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <p className="text-sm text-fg-muted mb-8">Transparent, fixed pricing — what&apos;s on the card is what you book.</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 md:items-center">
           {packages.map((pkg) => (
             <Glass
               key={pkg.title}
               variant="strong"
               className={
                 pkg.title === "AI Engineering Audit"
-                  ? "p-6 flex flex-col gap-4 ring-1 ring-accent-green/60"
-                  : "p-6 flex flex-col gap-4"
+                  ? "p-7 md:p-8 flex flex-col gap-5 ring-1 ring-accent-green/60 relative z-10 shadow-[0_28px_72px_-24px_rgba(0,255,136,0.35)] md:scale-[1.04]"
+                  : "p-7 md:p-8 flex flex-col gap-5"
               }
             >
               <div>
-                <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-sm font-bold text-fg">{pkg.title}</span>
+                <div className="flex items-baseline gap-2 mb-2">
+                  <span className="text-base font-bold text-fg">{pkg.title}</span>
                   {"badge" in pkg && pkg.badge && (
-                    <span className="text-xs text-fg-muted border border-glass-border rounded px-1.5 py-0.5">
+                    <span
+                      className={
+                        pkg.badge === "Featured"
+                          ? "text-xs text-bg-base bg-accent-green font-bold rounded px-1.5 py-0.5"
+                          : "text-xs text-fg-muted border border-glass-border rounded px-1.5 py-0.5"
+                      }
+                    >
                       {pkg.badge}
                     </span>
                   )}
                 </div>
-                <div className="text-2xl font-bold text-accent-green">{pkg.price}</div>
+                <div className="text-4xl md:text-5xl font-bold tracking-tight text-accent-green">{pkg.price}</div>
               </div>
 
               <p className="text-sm text-fg-muted leading-relaxed">{pkg.promise}</p>
@@ -160,7 +168,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="max-w-3xl mx-auto mt-24 md:mt-32">
+      <section className="max-w-3xl mx-auto mt-28 md:mt-40">
         <div className="text-xs text-fg-muted mb-3 terminal-prompt">why work with me</div>
         <Glass className="p-6">
           <p className="text-sm text-fg-muted leading-relaxed">
@@ -183,26 +191,27 @@ export default function WorkPage() {
         </Glass>
       </section>
 
-      <section className="max-w-3xl mx-auto mt-24 md:mt-32">
+      <section className="max-w-3xl mx-auto mt-28 md:mt-40">
         <div className="text-xs text-fg-muted mb-3 terminal-prompt">frequently asked questions</div>
-        <Glass className="p-6 space-y-4">
-          <details>
-            <summary className="text-sm font-bold cursor-pointer">What does the Strategy Call include?</summary>
-            <p className="text-sm text-fg-muted mt-2 leading-relaxed">60 minutes on Zoom. Tell me what you&apos;re building — I&apos;ll tell you what&apos;s wrong, what to skip, and what to ship first. You get a written follow-up doc within 48 hours and Slack DM access for 2 weeks.</p>
+        {/* Design mock C: separated accordion rows; the questions and answers are unchanged. */}
+        <div className="space-y-3">
+          <details className="glass faq-row group">
+            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 text-sm font-bold">What does the Strategy Call include?<span aria-hidden="true" className="text-accent-green text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span></summary>
+            <p className="text-sm text-fg-muted leading-relaxed px-5 pb-5 -mt-1">60 minutes on Zoom. Tell me what you&apos;re building — I&apos;ll tell you what&apos;s wrong, what to skip, and what to ship first. You get a written follow-up doc within 48 hours and Slack DM access for 2 weeks.</p>
           </details>
-          <details>
-            <summary className="text-sm font-bold cursor-pointer">How does the AI Engineering Audit work?</summary>
-            <p className="text-sm text-fg-muted mt-2 leading-relaxed">A deep-dive into your existing AI/agent system or your team&apos;s AI workflow (~4 hours async plus 1 hour sync), a redacted architecture diagram of the recommended changes, and a 90-minute walkthrough of the 1-week implementation roadmap I write for you.</p>
+          <details className="glass faq-row group">
+            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 text-sm font-bold">How does the AI Engineering Audit work?<span aria-hidden="true" className="text-accent-green text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span></summary>
+            <p className="text-sm text-fg-muted leading-relaxed px-5 pb-5 -mt-1">A deep-dive into your existing AI/agent system or your team&apos;s AI workflow (~4 hours async plus 1 hour sync), a redacted architecture diagram of the recommended changes, and a 90-minute walkthrough of the 1-week implementation roadmap I write for you.</p>
           </details>
-          <details>
-            <summary className="text-sm font-bold cursor-pointer">What is the cohort, and what does the waitlist do?</summary>
-            <p className="text-sm text-fg-muted mt-2 leading-relaxed">AI for Hardware Engineers is a 4-week cohort: structured projects (not slides), weekly office hours with live code review, and full access to my skills library during the cohort. It&apos;s currently waitlist-only — joining the newsletter below is how seats are announced.</p>
+          <details className="glass faq-row group">
+            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 text-sm font-bold">What is the cohort, and what does the waitlist do?<span aria-hidden="true" className="text-accent-green text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span></summary>
+            <p className="text-sm text-fg-muted leading-relaxed px-5 pb-5 -mt-1">AI for Hardware Engineers is a 4-week cohort: structured projects (not slides), weekly office hours with live code review, and full access to my skills library during the cohort. It&apos;s currently waitlist-only — joining the newsletter below is how seats are announced.</p>
           </details>
-          <details>
-            <summary className="text-sm font-bold cursor-pointer">How do I pay?</summary>
-            <p className="text-sm text-fg-muted mt-2 leading-relaxed">Booking and payment are handled by Cal.com (Stripe) when you book — nothing is charged until you pick a time and confirm.</p>
+          <details className="glass faq-row group">
+            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 text-sm font-bold">How do I pay?<span aria-hidden="true" className="text-accent-green text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span></summary>
+            <p className="text-sm text-fg-muted leading-relaxed px-5 pb-5 -mt-1">Booking and payment are handled by Cal.com (Stripe) when you book — nothing is charged until you pick a time and confirm.</p>
           </details>
-        </Glass>
+        </div>
       </section>
 
       <EmailCapture />

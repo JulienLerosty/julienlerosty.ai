@@ -30,6 +30,18 @@ describe("kb-loader", () => {
     }
   });
 
+  it("an outcome chip is a metric copied verbatim from its own Outcomes section", () => {
+    const kb = loadKnowledgeBase();
+    const withOutcome = kb.caseStudies.filter((c) => c.outcome);
+    // Only the case studies whose Outcomes section states a concrete number.
+    expect(withOutcome.map((c) => c.id).sort()).toEqual(["agent-workforce", "trading-fleet"]);
+    for (const cs of withOutcome) {
+      const outcomes = cs.body.split(/^## /m).find((s) => s.startsWith("Outcomes")) ?? "";
+      expect(outcomes).toContain(cs.outcome);
+      expect(cs.outcome).toMatch(/\d/);
+    }
+  });
+
   it("loads system prompt", () => {
     const kb = loadKnowledgeBase();
     expect(kb.systemPrompt).toContain("julienlerosty.ai chat agent");

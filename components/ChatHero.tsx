@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { clsx } from "clsx";
 import { Glass } from "@/components/ui/Glass";
 import { Button } from "@/components/ui/Button";
 
@@ -148,8 +149,26 @@ export function ChatHero() {
 
   return (
     <Glass className="p-6 max-w-3xl mx-auto w-full">
-      <div className="text-xs text-fg-muted mb-3 terminal-prompt">
-        ask me about my trading bots, agent infrastructure, or how I&apos;d build at your company...
+      {/* Design mock A: a header row inside the panel. The status shows the
+          chat's real state (streaming or idle), never a fixed "online" badge. */}
+      <div className="flex items-start justify-between gap-4 pb-3 mb-4 border-b border-glass-borderSubtle">
+        <div className="text-xs text-fg-muted terminal-prompt">
+          ask me about my trading bots, agent infrastructure, or how I&apos;d build at your company...
+        </div>
+        <div
+          role="status"
+          aria-live="polite"
+          className="shrink-0 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-fg-muted"
+        >
+          <span
+            aria-hidden="true"
+            className={clsx(
+              "inline-block w-1.5 h-1.5 rounded-full",
+              streaming ? "bg-accent-green animate-pulse" : "bg-fg-subtle"
+            )}
+          />
+          {streaming ? "streaming" : "idle"}
+        </div>
       </div>
 
       <div
