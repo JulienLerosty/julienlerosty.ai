@@ -28,6 +28,20 @@ export default function Home() {
           <p className="text-fg-muted mt-4 max-w-xl">
             The portfolio is the proof. Ask the agent below — it knows my work.
           </p>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <a
+              href="#work"
+              className="bg-accent-green text-bg-base text-sm font-bold px-4 py-2.5 rounded-lg hover:opacity-90 transition-opacity min-h-[44px] inline-flex items-center"
+            >
+              View case studies →
+            </a>
+            <a
+              href="/resume/julien-lerosty-ai-engineer.pdf"
+              className="border border-glass-border text-sm px-4 py-2.5 rounded-lg hover:border-accent-green hover:text-accent-green transition-colors min-h-[44px] inline-flex items-center"
+            >
+              Download résumé
+            </a>
+          </div>
         </header>
 
         <div id="chat" className="scroll-mt-24 md:scroll-mt-28">

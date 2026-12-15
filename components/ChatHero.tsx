@@ -25,6 +25,7 @@ export function ChatHero() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
+  const [showJump, setShowJump] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<HTMLDivElement>(null);
@@ -36,6 +37,17 @@ export function ChatHero() {
     if (!el) return;
     stickRef.current =
       el.scrollHeight - el.scrollTop - el.clientHeight < STICK_THRESHOLD_PX;
+    // Design mock A: when the user has scrolled up, offer an explicit
+    // "scroll to latest" button instead of silently fighting them.
+    setShowJump(!stickRef.current);
+  }, []);
+
+  const jumpToLatest = useCallback(() => {
+    const el = streamRef.current;
+    if (!el) return;
+    stickRef.current = true;
+    setShowJump(false);
+    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, []);
 
   useEffect(() => {
@@ -181,6 +193,14 @@ export function ChatHero() {
               {s}
             </Button>
           ))}
+        </div>
+      )}
+
+      {showJump && messages.length > 0 && (
+        <div className="flex justify-end mb-3">
+          <Button type="button" variant="ghost" onClick={jumpToLatest}>
+            ↓ scroll to latest
+          </Button>
         </div>
       )}
 

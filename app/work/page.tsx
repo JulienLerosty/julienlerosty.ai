@@ -52,13 +52,14 @@ const packages = [
       "Written follow-up doc within 48h",
       "Slack DM access for 2 weeks",
     ],
-    ctaLabel: "Book a call",
+    ctaLabel: "Book Strategy Call",
     ctaType: "cal" as const,
     calSlug: CAL_SLUG_STRATEGY,
   },
   {
     title: "AI Engineering Audit",
     price: "$1,500",
+    badge: "Featured",
     promise:
       "I'll audit your existing AI/agent system or your engineering team's AI workflow and write you a 1-week implementation roadmap.",
     bullets: [
@@ -66,7 +67,7 @@ const packages = [
       "Redacted architecture diagram of recommended changes",
       "90-min walkthrough of the roadmap",
     ],
-    ctaLabel: "Book the audit",
+    ctaLabel: "Book Audit",
     ctaType: "cal" as const,
     calSlug: CAL_SLUG_AUDIT,
   },
@@ -106,12 +107,18 @@ export default function WorkPage() {
       </header>
 
       <section className="max-w-5xl mx-auto">
+        <div className="text-xs text-fg-muted mb-2 terminal-prompt">services &amp; pricing</div>
+        <p className="text-sm text-fg-muted mb-6">Transparent, fixed pricing — what&apos;s on the card is what you book.</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {packages.map((pkg) => (
             <Glass
               key={pkg.title}
               variant="strong"
-              className="p-6 flex flex-col gap-4"
+              className={
+                pkg.title === "AI Engineering Audit"
+                  ? "p-6 flex flex-col gap-4 ring-1 ring-accent-green/60"
+                  : "p-6 flex flex-col gap-4"
+              }
             >
               <div>
                 <div className="flex items-baseline gap-2 mb-1">
@@ -173,6 +180,28 @@ export default function WorkPage() {
             . If you&apos;re a hardware or RF engineer who needs to ship an AI system — not evaluate
             one — that&apos;s the background I bring.
           </p>
+        </Glass>
+      </section>
+
+      <section className="max-w-3xl mx-auto mt-24 md:mt-32">
+        <div className="text-xs text-fg-muted mb-3 terminal-prompt">frequently asked questions</div>
+        <Glass className="p-6 space-y-4">
+          <details>
+            <summary className="text-sm font-bold cursor-pointer">What does the Strategy Call include?</summary>
+            <p className="text-sm text-fg-muted mt-2 leading-relaxed">60 minutes on Zoom. Tell me what you&apos;re building — I&apos;ll tell you what&apos;s wrong, what to skip, and what to ship first. You get a written follow-up doc within 48 hours and Slack DM access for 2 weeks.</p>
+          </details>
+          <details>
+            <summary className="text-sm font-bold cursor-pointer">How does the AI Engineering Audit work?</summary>
+            <p className="text-sm text-fg-muted mt-2 leading-relaxed">A deep-dive into your existing AI/agent system or your team&apos;s AI workflow (~4 hours async plus 1 hour sync), a redacted architecture diagram of the recommended changes, and a 90-minute walkthrough of the 1-week implementation roadmap I write for you.</p>
+          </details>
+          <details>
+            <summary className="text-sm font-bold cursor-pointer">What is the cohort, and what does the waitlist do?</summary>
+            <p className="text-sm text-fg-muted mt-2 leading-relaxed">AI for Hardware Engineers is a 4-week cohort: structured projects (not slides), weekly office hours with live code review, and full access to my skills library during the cohort. It&apos;s currently waitlist-only — joining the newsletter below is how seats are announced.</p>
+          </details>
+          <details>
+            <summary className="text-sm font-bold cursor-pointer">How do I pay?</summary>
+            <p className="text-sm text-fg-muted mt-2 leading-relaxed">Booking and payment are handled by Cal.com (Stripe) when you book — nothing is charged until you pick a time and confirm.</p>
+          </details>
         </Glass>
       </section>
 
