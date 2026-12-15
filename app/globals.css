@@ -85,6 +85,13 @@
   .markdown-body hr {
     @apply my-6 border-glass-borderSubtle;
   }
+  .markdown-body table {
+    @apply my-4 w-full text-xs border-collapse block overflow-x-auto;
+  }
+  .markdown-body th, .markdown-body td {
+    @apply border border-glass-border px-2 py-1 text-left align-top;
+  }
+  .markdown-body th { @apply text-fg font-bold; }
   .markdown-body a {
     @apply text-accent-green hover:underline transition-colors;
   }

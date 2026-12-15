@@ -30,7 +30,7 @@ export default function Home() {
           </p>
         </header>
 
-        <div id="chat">
+        <div id="chat" className="scroll-mt-24 md:scroll-mt-28">
           <ChatHero />
         </div>
         <LiveStatsStrip />

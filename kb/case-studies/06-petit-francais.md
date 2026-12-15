@@ -1,11 +1,11 @@
 ---
 id: petit-francais
-title: Le Petit Francais — SwiftUI Language Learning
+title: Le Petit Français — SwiftUI Language Learning
 hook: Off-the-shelf language apps optimize for streaks. I wanted something that optimized for fluency.
 domains: [ios, swiftui, language]
 ---
 
-# Le Petit Francais — SwiftUI Language Learning
+# Le Petit Français — SwiftUI Language Learning
 
 ## Hook
 Every major language learning app is a retention product that teaches French on the side. Streaks, coins, and leaderboards are engagement mechanics — not fluency mechanics. I built my own app because I wanted to control the learning model, not the notification cadence.
