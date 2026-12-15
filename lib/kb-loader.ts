@@ -8,6 +8,10 @@ export type CaseStudy = {
   hook: string;
   domains: string[];
   body: string;
+  // One outcome metric for the card's chip, copied verbatim from the case
+  // study's own "## Outcomes" section; absent when that section has no
+  // concrete number (tests/kb-loader.test.ts enforces both).
+  outcome?: string;
 };
 
 export type Skill = {
@@ -53,6 +57,7 @@ export function loadKnowledgeBase(): KnowledgeBase {
         hook: String(data.hook ?? ""),
         domains: Array.isArray(data.domains) ? data.domains.map(String) : [],
         body: content.trim(),
+        ...(data.outcome ? { outcome: String(data.outcome) } : {}),
       };
     });
   const skills = JSON.parse(readFileSync(join(KB_ROOT, "skills.json"), "utf8")) as SkillsFile;

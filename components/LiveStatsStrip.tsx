@@ -14,16 +14,17 @@ export function LiveStatsStrip() {
   ];
 
   return (
-    <section className="max-w-5xl mx-auto mt-24 md:mt-32">
+    <section className="max-w-5xl mx-auto mt-28 md:mt-40">
       <div className="text-xs text-fg-muted mb-4 terminal-prompt">live (auto-updated weekly)</div>
-      <Glass className="p-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+      {/* Design mock A: four separate glass cards with larger numerals; same values. */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {items.map((it) => (
-          <div key={it.label}>
-            <div className="text-3xl md:text-4xl font-bold text-accent-green">{it.value}</div>
-            <div className="text-xs text-fg-muted mt-1 uppercase tracking-wider">{it.label}</div>
-          </div>
+          <Glass key={it.label} className="p-5 md:p-6">
+            <div className="text-4xl md:text-5xl font-bold tracking-tight text-accent-green">{it.value}</div>
+            <div className="text-xs text-fg-muted mt-2 uppercase tracking-wider">{it.label}</div>
+          </Glass>
         ))}
-      </Glass>
+      </div>
       <div className="text-xs text-fg-subtle mt-2 text-right">last updated {lastUpdated}</div>
     </section>
   );

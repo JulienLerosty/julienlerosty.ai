@@ -72,6 +72,15 @@ export function CaseStudyCard({ cs, featured = false }: { cs: CaseStudy; feature
             {cs.title}
           </h3>
           <p className="text-sm text-fg-muted italic">{cs.hook}</p>
+          {/* Design mock A: one outcome chip, verbatim from the case study's
+              Outcomes section (kb front matter `outcome`); none when absent. */}
+          {cs.outcome && (
+            <div className="flex flex-wrap gap-2 mt-3">
+              <span className="text-xs text-accent-green bg-accent-green/10 border border-accent-green/30 rounded-full px-2.5 py-1">
+                {cs.outcome}
+              </span>
+            </div>
+          )}
           <div className="mt-3 text-xs text-accent-cyan terminal-prompt">read</div>
         </div>
       </div>

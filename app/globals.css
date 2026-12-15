@@ -56,6 +56,8 @@
       0 16px 48px -16px rgba(0,0,0,0.7),
       0 0 64px -24px rgba(0,255,136,0.2);
   }
+  /* /work FAQ rows: the +/× toggle replaces the native disclosure marker. */
+  .faq-row > summary::-webkit-details-marker { display: none; }
   .terminal-prompt::before { content: "> "; @apply text-accent-green; }
   .motion-cursor {
     animation: blink 1.1s steps(2, end) infinite;

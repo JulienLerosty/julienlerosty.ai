@@ -3,6 +3,7 @@ id: trading-fleet
 title: Multi-Bot Options Trading Fleet
 hook: An AI engineer's first deployment is to their own brokerage account.
 domains: [agents, infra, automation]
+outcome: "Fleet uptime: >99% over the past year"
 ---
 
 # Multi-Bot Options Trading Fleet

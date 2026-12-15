@@ -3,6 +3,7 @@ id: agent-workforce
 title: 22-Agent Self-Routing Workforce
 hook: Building an org chart for an LLM.
 domains: [agents, orchestration, claude]
+outcome: "Routing accuracy on test queries: 90%+"
 ---
 
 # 22-Agent Self-Routing Workforce

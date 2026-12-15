@@ -4,7 +4,7 @@ import { Glass } from "@/components/ui/Glass";
 export function SkillsConstellation() {
   const { skills } = loadKnowledgeBase();
   return (
-    <section className="max-w-5xl mx-auto mt-24 md:mt-32">
+    <section className="max-w-5xl mx-auto mt-28 md:mt-40">
       <div className="text-xs text-fg-muted mb-4 terminal-prompt">stack</div>
       <h2 className="text-2xl font-bold mb-6">Top AI engineering skills</h2>
       <Glass className="p-6">
