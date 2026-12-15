@@ -47,6 +47,15 @@
       0 16px 48px -16px rgba(0,0,0,0.7),
       0 0 64px -24px rgba(0,255,136,0.2);
   }
+  /* Dialogs (issue #2, QA B2): glass-strong's border and glow on an opaque
+     surface. The translucent fill let page text show through modal panels. */
+  .glass-solid {
+    @apply bg-bg-raised border border-glass-border rounded-xl;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.12),
+      0 16px 48px -16px rgba(0,0,0,0.7),
+      0 0 64px -24px rgba(0,255,136,0.2);
+  }
   .terminal-prompt::before { content: "> "; @apply text-accent-green; }
   .motion-cursor {
     animation: blink 1.1s steps(2, end) infinite;

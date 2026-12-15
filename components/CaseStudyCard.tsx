@@ -87,7 +87,9 @@ export function CaseStudyCard({ cs, featured = false }: { cs: CaseStudy; feature
           aria-label={cs.title}
         >
           <Glass
-            variant="strong"
+            // Issue #2: the panel itself must be opaque, not only the overlay
+            // (glass-strong's translucent fill still showed the page behind).
+            variant="solid"
             className="max-w-3xl mx-auto p-8"
             onClick={(e) => e.stopPropagation()}
           >
