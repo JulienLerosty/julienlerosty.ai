@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <TopNav />
       <main className="min-h-screen p-4 md:p-8">
-        <header className="max-w-3xl mx-auto mb-20 md:mb-28 mt-10 md:mt-16">
+        <header className="max-w-3xl mx-auto mb-20 md:mb-28 mt-14 md:mt-16">
           <Image
             src="/avatar.png"
             alt="Julien Lerosty"

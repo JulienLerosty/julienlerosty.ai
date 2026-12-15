@@ -94,9 +94,9 @@ export default function WorkPage() {
     <>
       <TopNav />
       <main className="min-h-screen p-4 md:p-8">
-      {/* Same top spacing as the homepage: at 390 px the floating nav pill no longer
-          overlaps the first line (it did by 5 px with mt-8). */}
-      <header className="max-w-3xl mx-auto mb-20 md:mb-28 mt-10 md:mt-16">
+      {/* Same top spacing as the homepage: the visible nav pill ends 62 px down at
+          390 px, so the first line starts at 72 px (with mt-8 it started at 48). */}
+      <header className="max-w-3xl mx-auto mb-20 md:mb-28 mt-14 md:mt-16">
         <div className="text-xs text-fg-muted mb-2 terminal-prompt">work with julien</div>
         <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold tracking-[-0.03em] leading-[1.05]">
           Hardware engineer{" "}
